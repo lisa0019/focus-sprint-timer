@@ -78,7 +78,7 @@ def show_stats():
     sorted_days = sorted(stats.keys(), reverse=True)[:7]
     for day in sorted_days:
         d = stats[day]
-        bar = colored("█" * d["sessions"], C.RED) + colored("░" * max(0, 8 - d["sessions"]), C.DIM)
+        bar = colored("█" * min(d["sessions"], 8), C.RED) + colored("░" * max(0, 8 - d["sessions"]), C.DIM)
         marker = colored(" ← oggi", C.YELLOW) if day == str(date.today()) else ""
         print(f"  {colored(day, C.CYAN)}  {bar}  {d['sessions']} sprint · {d['work']} min{marker}")
     print()
